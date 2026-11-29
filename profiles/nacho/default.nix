@@ -92,6 +92,8 @@ in
   ++ desktopSettings
   ++ misc;
 
+  powerManagement.cpufreq.max = 5200000;
+
   sops.secrets.wgenv = {
     format = "dotenv";
     sopsFile = ./secrets/wireguard.env;
