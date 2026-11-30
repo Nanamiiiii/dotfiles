@@ -1,20 +1,20 @@
 [tools]
 "aqua:eza-community/eza" = { version = "0.23.5", os = ["linux", "windows"] }
 "cargo:eza" = { version = "0.23.5", os = ["macos"] }
-"aqua:sharkdp/bat" = "0.26.1"
+"aqua:sharkdp/bat" = "0.27.0"
 "aqua:junegunn/fzf" = "0.75.0"
 "aqua:dalance/procs" = "0.14.12"
 "aqua:x-motemen/ghq" = "1.12.0"
-"aqua:bootandy/dust" = "1.2.7"
+"aqua:bootandy/dust" = "1.2.8"
 "aqua:sharkdp/fd" = "10.5.2"
 "aqua:muesli/duf" = "0.9.1"
 "aqua:jesseduffield/lazygit" = "0.66.3"
-"aqua:BurntSushi/ripgrep" = "15.2.0"
+"aqua:BurntSushi/ripgrep" = "16.0.0"
 "aqua:jqlang/jq" = "1.8.2"
 "aqua:ajeetdsouza/zoxide" = "0.10.0"
 "aqua:aristocratos/btop" = { version = "1.4.8", os = ["linux"] }
-"aqua:cli/cli" = "2.104.0"
-"aqua:fastfetch-cli/fastfetch" = "2.71.0"
+"aqua:cli/cli" = "2.106.0"
+"aqua:fastfetch-cli/fastfetch" = "2.72.0"
 "aqua:tree-sitter/tree-sitter" = "0.27.2"
-"aqua:zellij-org/zellij" = "0.46.0"
+"aqua:zellij-org/zellij" = "0.46.1"
 "aqua:haskell/ghcup-hs" = "0.2.6.2"
