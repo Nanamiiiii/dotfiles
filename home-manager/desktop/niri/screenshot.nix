@@ -89,17 +89,11 @@ in
     Unit = {
       Description = "Watch niri screenshots and enqueue Proton Drive uploads";
 
-      After = [
-        "graphical-session.target"
-      ];
+      After = [ "niri.service" ];
 
-      Requisite = [
-        "graphical-session.target"
-      ];
+      Requisite = [ "niri.service" ];
 
-      PartOf = [
-        "graphical-session.target"
-      ];
+      PartOf = [ "niri.service" ];
     };
 
     Service = {
@@ -111,9 +105,7 @@ in
     };
 
     Install = {
-      WantedBy = [
-        "graphical-session.target"
-      ];
+      WantedBy = [ "niri.service" ];
     };
   };
 }

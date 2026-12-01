@@ -54,6 +54,7 @@ in
 {
   imports = [
     niriConfig
+    ../../desktop/budgie
     ../../desktop/noctalia
   ]
   ++ commonConfigs

@@ -55,6 +55,7 @@ let
 
   # Desktop
   desktopSettings = [
+    ../../nixos/settings/desktop/budgie.nix
     ../../nixos/settings/desktop/niri.nix
     ../../nixos/settings/desktop/fonts.nix
     ../../nixos/settings/desktop/pipewire.nix
