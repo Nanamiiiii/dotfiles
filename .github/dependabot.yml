@@ -9,7 +9,6 @@ updates:
         patterns:
           - "*"
         exclude-patterns:
-          - nixpkgs
           - llm-agents
     cooldown:
       exclude:
