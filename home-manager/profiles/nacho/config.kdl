@@ -16,11 +16,3 @@ input {
     mod-key "Alt"
     mod-key-nested "Super"
 }
-
-output "LG Electronics LG ULTRAFINE 502NTFA3N395" {
-    mode "3840x2160@60.000"
-    scale 1.25
-    transform "normal"
-    position x=0 y=0
-}
-

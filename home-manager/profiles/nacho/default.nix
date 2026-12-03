@@ -52,6 +52,63 @@ let
     configByHost = niriConfigHost;
   };
 
+  kanshiSettings =
+    let
+      main = "LG Electronics LG ULTRAFINE 502NTFA3N395";
+      glkvm = "PNP(GLI) GLKVM 891247";
+    in
+    [
+      {
+        profile = {
+          name = "local";
+          outputs = [
+            {
+              criteria = main;
+              status = "enable";
+              mode = "3840x2160@60.000Hz";
+              position = "0,0";
+              scale = 1.25;
+              transform = "normal";
+            }
+            {
+              criteria = glkvm;
+              status = "disable";
+            }
+          ];
+        };
+      }
+      {
+        profile = {
+          name = "remote";
+          outputs = [
+            {
+              criteria = glkvm;
+              status = "enable";
+              mode = "2560x1440@59.951Hz";
+              position = "0,0";
+              scale = 1.0;
+              transform = "normal";
+            }
+          ];
+        };
+      }
+      {
+        profile = {
+          name = "local-only";
+          outputs = [
+            {
+              criteria = main;
+              status = "enable";
+              mode = "3840x2160@60.000Hz";
+              position = "0,0";
+              scale = 1.25;
+              transform = "normal";
+            }
+          ];
+        };
+      }
+    ];
+
   symlink = config.lib.file.mkOutOfStoreSymlink;
 in
 {
@@ -59,6 +116,7 @@ in
     niriConfig
     ../../desktop/budgie
     ../../desktop/noctalia
+    (import ../../desktop/kanshi { inherit kanshiSettings; })
   ]
   ++ commonConfigs
   ++ linuxConfigs
