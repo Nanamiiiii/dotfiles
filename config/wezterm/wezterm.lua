@@ -193,43 +193,44 @@ title_map["zellij"] = {
 title_map["git"] = {
     symbol = "󰊢 ",
 }
+title_map["claude"] = { symbol = "✳ " }
+title_map["codex"] = { symbol = " " }
+title_map["opencode"] = { symbol = "󰅩 " }
+title_map["gemini"] = { symbol = "✦ " }
 -- add new mappings here
 
-local function tab_title(tab_info)
-    local title = tab_info.tab_title
-    if title and #title > 0 then
-        return title
-    end
-    return tab_info.active_pane.title
+local function command_name(process)
+    local name = (process or ""):match("([^/\\]+)$") or ""
+    name = name:lower():gsub("%.exe$", "")
+    return name:match("^%.(.+)%-wrapped$") or name
 end
 
-local function title_mapper(title, icon)
-    local binName = string.match(title, "([^/\\]+)%.[^.]*$")
-    if binName ~= nil then
-        title = binName
+local function tab_title(tab)
+    local pane = tab.active_pane
+    local command, title = pane.title:match("^tmux:v1:([^:]*):(.*)$")
+    if title == nil then
+        command = pane.foreground_process_name
+        title = pane.title
     end
-    local items = title_map[title]
-    if items ~= nil and items.symbol ~= nil then
-        if icon then
-            return items.symbol .. title
-        end
+    if tab.tab_title and tab.tab_title ~= "" then
+        title = tab.tab_title
+    elseif title == "" then
+        title = command_name(command)
     end
-    local match_user_host = string.match(title, "^.*@.*:.*$")
-    if match_user_host ~= nil then
-        if icon then
-            return "󰞷 " .. match_user_host
-        else
-            return match_user_host
-        end
-    end
-    if icon then
-        return " " .. title
-    end
-    return title
+    return title, command_name(command)
 end
 
 wezterm.on("format-tab-title", function(tab, tabs, panes, config, hover, max_width)
-    local title = title_mapper(tab_title(tab), true)
+    local title, command = tab_title(tab)
+    local mapping = title_map[command]
+    if mapping then
+        title = mapping.symbol .. title
+    elseif title:match("^.*@.*:.*$") then
+        title = "󰞷 " .. title
+    else
+        mapping = title_map[command_name(title)]
+        title = (mapping and mapping.symbol or " ") .. title
+    end
     return {
         { Text = " " .. title .. " " },
     }
@@ -248,7 +249,7 @@ wezterm.on("format-window-title", function(tab, pane, tabs, panes, config)
         index = string.format("[%d/%d] ", tab.tab_index + 1, #tabs)
     end
 
-    local title = title_mapper(tab_title(tab), false)
+    local title = tab_title(tab)
 
     return prefix .. " - " .. zoomed .. index .. title
 end)

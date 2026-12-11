@@ -29,12 +29,19 @@ in
       keyMode = "vi";
       prefix = "C-s";
       mouse = true;
-      historyLimit = 999999999;
+      historyLimit = 100000;
+      escapeTime = 10;
+      aggressiveResize = false;
+      focusEvents = true;
       extraConfig = ''
-        set-option -a terminal-features ',xterm-256color:RGB'
-        set-window-option -g xterm-keys on
-        bind-key w split-window -h
-        bind-key v split-window -v
+        set-option -as terminal-features 'xterm-256color:RGB:extkeys'
+        set-option -as terminal-features 'wezterm:RGB:extkeys'
+        set-option -s extended-keys on
+        set-option -s extended-keys-format csi-u
+        set-option -s set-clipboard on
+        set-option -g set-titles on
+        bind-key w split-window -h -c "#{pane_current_path}"
+        bind-key v split-window -v -c "#{pane_current_path}"
         bind-key h select-pane -L
         bind-key j select-pane -D
         bind-key k select-pane -U
@@ -45,9 +52,12 @@ in
         set-option -g display-panes-time 2147483647
         set-option -g message-command-style bg=black,fg=cyan
         set-option -g message-style         bg=black,fg=cyan
-        set-option -g bell-action none
-        set-option -g focus-events on
-        set-window-option -g aggressive-resize on
+        set-option -g renumber-windows on
+        set-window-option -g remain-on-exit off
+        set-window-option -g monitor-bell on
+        set-window-option -g monitor-activity off
+        set-option -g bell-action any
+        set-option -g visual-bell off
         set -g allow-passthrough on
         source-file "${config.xdg.configHome}/tmux/tmux-style.conf"
         run-shell ${pkgs.tmuxPlugins.cpu.rtp}
