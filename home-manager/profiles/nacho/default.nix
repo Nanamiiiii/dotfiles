@@ -55,7 +55,7 @@ let
   kanshiSettings =
     let
       main = "LG Electronics LG ULTRAFINE 502NTFA3N395";
-      glkvm = "PNP(GLI) GLKVM 891247";
+      glkvm = "*GLKVM 891247";
     in
     [
       {
