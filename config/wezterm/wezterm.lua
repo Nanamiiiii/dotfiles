@@ -211,6 +211,9 @@ local function tab_title(tab)
     if title == nil then
         command = pane.foreground_process_name
         title = pane.title
+        if is_windows and title:lower():match("^%a:[/\\].*%.exe$") then
+            title = command_name(title)
+        end
     end
     if tab.tab_title and tab.tab_title ~= "" then
         title = tab.tab_title
