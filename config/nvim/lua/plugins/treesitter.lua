@@ -35,7 +35,7 @@ return {
                 "dockerfile",
                 "cmake",
                 "git_config",
-                "gitattribute",
+                "gitattributes",
                 "gitcommit",
                 "gitignore",
                 "go",
