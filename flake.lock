@@ -97,11 +97,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1787196156,
-        "narHash": "sha256-Rchh5PFk5AkG+DKDD/lNfFQVl4PRN3gLIPn+/VznWcc=",
+        "lastModified": 1798797324,
+        "narHash": "sha256-+sn2oxKs6uCv5GwWUkKNqENFpd46LpQkQOns1M5rgjA=",
         "owner": "Nanamiiiii",
         "repo": "clipboard-sync",
-        "rev": "213b247b94b30044f2b298436ac885ddbb0318fb",
+        "rev": "e793acab8c5d5f3cbbee1a04cbcc45aa09a69924",
         "type": "github"
       },
       "original": {
